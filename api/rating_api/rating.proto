@@ -1,0 +1,74 @@
+syntax = "proto3";
+package rating.service.v1;
+option go_package = "github.com/St0pthink/matchmaking-elo/rating-service/internal/pb/rating_api";
+import "google/api/annotations.proto";
+
+service RatingService {
+    rpc CreatePlayer (CreatePlayerRequest) returns (CreatePlayerResponse) {
+        option (google.api.http) = {
+            post: "/players"
+            body: "*"
+        };
+    }
+
+    rpc GetLeaderboard (GetLeaderboardRequest) returns (GetLeaderboardResponse) {
+        option (google.api.http) = {
+            get: "/leaderboard"
+        };
+    }
+
+    rpc GetPlayerInfo (GetPlayerInfoRequest) returns (GetPlayerInfoResponse) {
+        option (google.api.http) = {
+            get: "/players/{id}"
+        };
+    }
+
+    rpc GetPlayersRating (GetPlayersRatingRequest) returns (GetPlayersRatingResponse);
+}
+
+message PlayerModel {
+    uint64 id       = 1;
+    string nickname = 2;
+    int32 rating    = 3;
+    int32 games     = 4;
+    int32 wins      = 5;
+}
+
+message CreatePlayerRequest {
+    string nickname = 1;
+}
+
+message CreatePlayerResponse {
+    uint64 id       = 1;
+    string nickname = 2;
+    int32 rating    = 3;
+}
+
+message GetLeaderboardRequest {
+}
+
+message LeaderboardModel {
+    uint64 id       = 1;
+    string nickname = 2;
+    int32 rating    = 3;
+}
+
+message GetLeaderboardResponse {
+    repeated LeaderboardModel players = 1;
+}
+
+message GetPlayerInfoRequest {
+    uint64 id = 1;
+}
+
+message GetPlayerInfoResponse {
+    PlayerModel player = 1;
+}
+
+message GetPlayersRatingRequest {
+    repeated uint64 ids = 1;
+}
+
+message GetPlayersRatingResponse {
+    repeated PlayerModel players = 1;
+}

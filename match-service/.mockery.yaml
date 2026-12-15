@@ -1,0 +1,26 @@
+packages:
+    github.com/St0pthink/matchmaking-elo/match-service/internal/match_service:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            MatchStorage:
+            EndMatchProducer:
+    github.com/St0pthink/matchmaking-elo/match-service/internal/api:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName | firstUpper}}"
+        interfaces:
+            matchService:
+    github.com/St0pthink/matchmaking-elo/match-service/internal/processor:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName | firstUpper}}"
+        interfaces:
+            matchService:

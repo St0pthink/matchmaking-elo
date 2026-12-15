@@ -1,0 +1,21 @@
+server:
+  grpc_addr: ":50052"
+  http_addr: ":8082"
+
+database:
+  username: "admin"
+  password: "admin"
+  name: "match"
+  shards:
+    - host: "localhost"
+      port: 5434
+      buckets: [0, 1, 2, 3]
+
+kafka:
+  host: "localhost"
+  port: 9092
+  match_created_topic_name: "match.created"
+  match_finished_topic_name: "match.finished"
+  batch_size: 100
+  consume_batch_timeout: "1s"
+  produce_batch_timeout: "100ms"

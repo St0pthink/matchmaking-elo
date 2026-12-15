@@ -1,0 +1,25 @@
+server:
+  grpc_addr: ":50053"
+  http_addr: ":8083"
+
+redis:
+  host: "redis"
+  port: 6379
+
+kafka:
+  host: "kafka"
+  port: 9094
+  match_created_topic_name: "match.created"
+  batch_size: 100
+  batch_timeout: "10ms"
+
+clients:
+  match_addr: "match-service:50052"
+  rating_addr: "rating-service:50051"
+
+MatchmakingSettings:
+  findInterval: "1s"
+  baseDiff: 200
+  diffStep: 100
+  stepTime: "2m"
+  maxWait: "6m"

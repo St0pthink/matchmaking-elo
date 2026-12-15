@@ -1,0 +1,56 @@
+syntax = "proto3";
+package matchmaking.service.v1;
+option go_package = "github.com/St0pthink/matchmaking-elo/matchmaking-service/internal/pb/matchmaking_api";
+import "google/api/annotations.proto";
+
+service MatchmakingService {
+    rpc StartQueue (StartQueueRequest) returns (StartQueueResponse) {
+        option (google.api.http) = {
+            post: "/queue"
+            body: "*"
+        };
+    }
+
+    rpc GetPlayerQueue (GetPlayerQueueRequest) returns (GetPlayerQueueResponse) {
+        option (google.api.http) = {
+            get: "/queue/{player_id}"
+        };
+    }
+
+    rpc DeletePlayerQueue (DeletePlayerQueueRequest) returns (DeletePlayerQueueResponse) {
+        option (google.api.http) = {
+            delete: "/queue/{player_id}"
+        };
+    }
+}
+
+message TicketModel {
+    uint64 player_id = 1;
+    int32 rating     = 2;
+    string status    = 3;
+    string joined_at = 4;
+    uint64 match_id  = 5;
+}
+
+message StartQueueRequest {
+    uint64 player_id = 1;
+}
+
+message StartQueueResponse {
+    TicketModel ticket = 1;
+}
+
+message GetPlayerQueueRequest {
+    uint64 player_id = 1;
+}
+
+message GetPlayerQueueResponse {
+    TicketModel ticket = 1;
+}
+
+message DeletePlayerQueueRequest {
+    uint64 player_id = 1;
+}
+
+message DeletePlayerQueueResponse {
+}
